@@ -29,6 +29,59 @@
         .custom-scrollbar::-webkit-scrollbar-thumb:hover {
             background: #a8a8a8; 
         }
+
+        /* Animaciones para el Panel de Administrador */
+        @keyframes waveHand {
+            0% { transform: rotate(0deg); }
+            10% { transform: rotate(16deg); }
+            20% { transform: rotate(-8deg); }
+            30% { transform: rotate(16deg); }
+            40% { transform: rotate(-4deg); }
+            50% { transform: rotate(12deg); }
+            60% { transform: rotate(0deg); }
+            100% { transform: rotate(0deg); }
+        }
+        .animate-wave {
+            display: inline-block;
+            transform-origin: 70% 70%;
+            animation: waveHand 2.2s infinite ease-in-out;
+        }
+
+        @keyframes adminFadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .anim-fade-up {
+            animation: adminFadeInUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        .anim-delay-1 { animation-delay: 0.05s; }
+        .anim-delay-2 { animation-delay: 0.12s; }
+        .anim-delay-3 { animation-delay: 0.19s; }
+        .anim-delay-4 { animation-delay: 0.26s; }
+        .anim-delay-5 { animation-delay: 0.33s; }
+
+        @keyframes glowShift {
+            0%, 100% { opacity: 0.35; transform: scale(1); }
+            50% { opacity: 0.65; transform: scale(1.08); }
+        }
+        .animate-glow-shift {
+            animation: glowShift 6s ease-in-out infinite;
+        }
+
+        .admin-card-hover {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .admin-card-hover:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+        }
+
         /* Reglas para evitar colapso flex/grid de modales en el panel admin */
         #modal-logout,
         #modal-delete-client {
@@ -71,8 +124,8 @@
     <!-- SideNavBar -->
     <aside class="h-full w-64 fixed left-0 top-0 bg-surface border-r border-outline-variant flex flex-col py-lg z-50">
         <!-- Brand Logo -->
-        <div class="px-lg mb-xl flex items-center gap-md">
-            <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center shrink-0 shadow-sm border border-outline-variant/30">
+        <div class="px-lg mb-xl flex items-center gap-md group cursor-default">
+            <div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center shrink-0 shadow-sm border border-outline-variant/30 transition-transform duration-300 group-hover:scale-105">
                 <span class="material-symbols-outlined text-on-primary-container fill" data-icon="storefront">storefront</span>
             </div>
             <div>
@@ -83,20 +136,20 @@
 
         <!-- Navigation Tabs -->
         <nav class="flex-1 flex flex-col gap-sm">
-            <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-md font-label-md py-3 px-lg transition-colors group {{ request()->routeIs('admin.dashboard') ? 'text-primary border-r-4 border-primary bg-primary-fixed-dim/10 opacity-80 transition-all duration-150' : 'text-on-surface-variant hover:bg-surface-container-high' }}">
-                <span class="material-symbols-outlined {{ request()->routeIs('admin.dashboard') ? 'fill' : 'group-hover:text-primary transition-colors' }}" data-icon="dashboard">dashboard</span>
+            <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-md font-label-md py-3 px-lg transition-all duration-200 group {{ request()->routeIs('admin.dashboard') ? 'text-primary border-r-4 border-primary bg-primary-fixed-dim/15 font-semibold' : 'text-on-surface-variant hover:bg-surface-container-high hover:translate-x-0.5' }}">
+                <span class="material-symbols-outlined transition-transform duration-200 group-hover:scale-110 {{ request()->routeIs('admin.dashboard') ? 'fill text-primary' : 'group-hover:text-primary' }}" data-icon="dashboard">dashboard</span>
                 <span>Dashboard</span>
             </a>
-            <a href="{{ route('admin.productos.index') }}" class="flex items-center gap-md font-label-md py-3 px-lg transition-colors group {{ request()->routeIs('admin.productos.*') ? 'text-primary border-r-4 border-primary bg-primary-fixed-dim/10 opacity-80 transition-all duration-150' : 'text-on-surface-variant hover:bg-surface-container-high' }}">
-                <span class="material-symbols-outlined {{ request()->routeIs('admin.productos.*') ? 'fill' : 'group-hover:text-primary transition-colors' }}" data-icon="inventory">inventory</span>
+            <a href="{{ route('admin.productos.index') }}" class="flex items-center gap-md font-label-md py-3 px-lg transition-all duration-200 group {{ request()->routeIs('admin.productos.*') ? 'text-primary border-r-4 border-primary bg-primary-fixed-dim/15 font-semibold' : 'text-on-surface-variant hover:bg-surface-container-high hover:translate-x-0.5' }}">
+                <span class="material-symbols-outlined transition-transform duration-200 group-hover:scale-110 {{ request()->routeIs('admin.productos.*') ? 'fill text-primary' : 'group-hover:text-primary' }}" data-icon="inventory">inventory</span>
                 <span>Catálogo y Stock</span>
             </a>
-            <a href="{{ route('admin.pedidos.index') }}" class="flex items-center gap-md font-label-md py-3 px-lg transition-colors group {{ request()->routeIs('admin.pedidos.*') ? 'text-primary border-r-4 border-primary bg-primary-fixed-dim/10 opacity-80 transition-all duration-150' : 'text-on-surface-variant hover:bg-surface-container-high' }}">
-                <span class="material-symbols-outlined {{ request()->routeIs('admin.pedidos.*') ? 'fill' : 'group-hover:text-primary transition-colors' }}" data-icon="receipt_long">receipt_long</span>
+            <a href="{{ route('admin.pedidos.index') }}" class="flex items-center gap-md font-label-md py-3 px-lg transition-all duration-200 group {{ request()->routeIs('admin.pedidos.*') ? 'text-primary border-r-4 border-primary bg-primary-fixed-dim/15 font-semibold' : 'text-on-surface-variant hover:bg-surface-container-high hover:translate-x-0.5' }}">
+                <span class="material-symbols-outlined transition-transform duration-200 group-hover:scale-110 {{ request()->routeIs('admin.pedidos.*') ? 'fill text-primary' : 'group-hover:text-primary' }}" data-icon="receipt_long">receipt_long</span>
                 <span>Pedidos Entrantes</span>
             </a>
-            <a href="{{ route('admin.usuarios.index') }}" class="flex items-center gap-md font-label-md py-3 px-lg transition-colors group {{ request()->routeIs('admin.usuarios.*') ? 'text-primary border-r-4 border-primary bg-primary-fixed-dim/10 opacity-80 transition-all duration-150' : 'text-on-surface-variant hover:bg-surface-container-high' }}">
-                <span class="material-symbols-outlined {{ request()->routeIs('admin.usuarios.*') ? 'fill' : 'group-hover:text-primary transition-colors' }}" data-icon="group">group</span>
+            <a href="{{ route('admin.usuarios.index') }}" class="flex items-center gap-md font-label-md py-3 px-lg transition-all duration-200 group {{ request()->routeIs('admin.usuarios.*') ? 'text-primary border-r-4 border-primary bg-primary-fixed-dim/15 font-semibold' : 'text-on-surface-variant hover:bg-surface-container-high hover:translate-x-0.5' }}">
+                <span class="material-symbols-outlined transition-transform duration-200 group-hover:scale-110 {{ request()->routeIs('admin.usuarios.*') ? 'fill text-primary' : 'group-hover:text-primary' }}" data-icon="group">group</span>
                 <span>Clientes</span>
             </a>
         </nav>
